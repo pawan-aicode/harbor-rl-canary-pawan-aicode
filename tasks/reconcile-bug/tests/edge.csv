@@ -1,0 +1,4 @@
+tx_id,timestamp,amount,status
+m1,not-a-date,10.00,VALID
+m2,2026-03-01T10:00:00Z,5.00,VALID
+m3,2026-03-01T11:00:00Z,7.00,UNKNOWN
