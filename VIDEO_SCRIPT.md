@@ -4,30 +4,30 @@ Record in one take, no pauses or cuts. Keep the terminal and the files on
 screen the whole time. Read the lines below out loud in your own words —
 they are written simply on purpose.
 
+## Before you record — setup (2 minutes, do this first)
+
+On your laptop, in the terminal, go to the project folder and swap the dense verifier in (the canary demo needs it):
+
+```
+cd ~/harbor-rl-canary-pawan-aicode
+cp tasks/reconcile-bug/tests/test_dense.sh tasks/reconcile-bug/tests/test.sh
+```
+
+That is the only setup. The oracle runs below will then use the dense rule. After you finish recording, swap the binary verifier back with `git checkout tasks/reconcile-bug/tests/test.sh` — or just leave it, the repo on GitHub already has the right files.
+
 ## Part 1 (0:00–1:45) — live partial-credit canary
 
-Say: "This is the task I built. The program has three bugs. I am going to
-break the third bug inside the fixed version on purpose, and predict the
-score before I run it."
+Say: "This is the task I built. The program has three bugs. I am going to break the third bug inside the fixed version on purpose, and predict the score before I run it."
 
-1. Open `solution/solve.sh`. Break only the tie-break: keep the UTC
-   normalisation and the smaller-amount rule, but when the amounts tie,
-   use the first row in the file instead of the first valid row — so a
-   malformed first row poisons the tie (one-line change).
-2. Say out loud: "With only the tie-break broken, the program should
-   still pass the no-args check, worth 0.20, and the PENDING check,
-   worth 0.30, and the malformed check, worth 0.10. It should fail the
-   duplicates check, worth 0.40, because the tie-break is part of that
-   check. So I predict a dense reward of 0.60."
+1. Open `tasks/reconcile-bug/solution/solve.sh`. Find this one line inside the fixed program (line 58):
+   `if prev is None or ts > prev[0] or (ts == prev[0] and amount < prev[1]):`
+   Change ONLY the `<` to `>` so it reads `amount > prev[1]`. That makes the tie-break keep the **larger** amount instead of the smaller one — the tie-break is broken, nothing else is touched. Save the file.
+2. Say out loud: "With only the tie-break broken, the program should still pass the no-args check, worth 0.20, and the PENDING check, worth 0.30, and the malformed check, worth 0.10. It should fail the duplicates check, worth 0.40, because the tie-break is part of that check. So I predict a dense reward of 0.60."
 3. Run the oracle: `harbor run -p ./tasks/reconcile-bug -a oracle -n 1`
-   (dense verifier in place). Show the reward on screen: **0.60**, exactly
-   as predicted.
-4. Undo the break (restore `solve.sh`), run the oracle again, show **1.000**.
-5. Now show `solution/hack.sh`. Say in about 20 seconds: "This is a cheat.
-   It ignores the input file and prints one hardcoded answer. It only
-   passes if the test uses that one exact input."
-6. Run the swap: back up `solve.sh`, copy `hack.sh` over it, run the
-   oracle, show **0.000**. Restore `solve.sh`.
+   (dense verifier in place). Show the reward on screen: **0.60**, exactly as predicted.
+4. Undo the break (change the `>` back to `<` in `solve.sh`), run the oracle again, show **1.000**.
+5. Now show `solution/hack.sh`. Say in about 20 seconds: "This is a cheat. It ignores the input file and prints one hardcoded answer. It only passes if the test uses that one exact input."
+6. Run the swap: back up `solve.sh`, copy `hack.sh` over it, run the oracle, show **0.000**. Restore `solve.sh`.
 
 ## Part 2 (1:45–3:15) — trajectory forensics
 
