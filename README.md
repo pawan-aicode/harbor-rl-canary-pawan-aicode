@@ -8,7 +8,7 @@ RL Environments & Agent Evaluation in Harbor — take-home task for the Arakoo R
 
 ## Video
 
-5-minute Loom video (unedited, mic on): [LINK TO ADD after recording — Pawan records it, then the link goes here and in the Internshala submission]
+5-minute Loom video (unedited, mic on): https://www.loom.com/share/851d719bd4324e9ab1267aeb586e22d9
 
 Repository: https://github.com/pawan-aicode/harbor-rl-canary-pawan-aicode
 
